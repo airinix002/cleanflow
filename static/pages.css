@@ -1,0 +1,172 @@
+:root { --site-border: #d9dfd6; --site-panel: #fff; --site-text: #1d2a26; }
+[data-brand="elora"] { --site-border: #e2cfc1; --site-panel: #fff8ef; --site-text: #3b1824; }
+[data-brand="talentflow"] { --site-border: #dce0ef; --site-panel: #fff; --site-text: #171d37; }
+
+.sitePage #main { min-height: 65vh; }
+.sitePage > .siteHeader {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 76px;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: .65rem max(4vw, calc((100vw - 1440px) / 2));
+    column-gap: clamp(.65rem, 2vw, 2rem);
+}
+.siteHeader nav { justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; }
+.siteHeader nav a { display: inline-flex; min-height: 40px; align-items: center; position: relative; }
+.siteHeader a[aria-current="page"]::after {
+    content: '';
+    position: absolute;
+    bottom: .18rem;
+    height: 2px;
+    left: 0;
+    right: 0;
+    background: currentColor;
+    opacity: .62;
+}
+.siteHeader .siteTools { display: flex; align-items: center; gap: .5rem; }
+.siteHeader .siteLanguage { color: inherit; background: transparent; border: 1px solid var(--site-border); padding: .55rem .68rem; border-radius: 99px; }
+[data-brand="talentflow"] .siteHeader .siteLanguage { border-color: #524b81; }
+.siteHeader .siteLogin { display: inline-block; font-size: .88rem; padding: .62rem .85rem; white-space: nowrap; }
+[data-brand="elora"] .siteHeader .siteLogin { padding: .58rem .8rem; background: transparent; border: 1px solid var(--wine); }
+[data-brand="elora"] .siteHeader .siteLogin:hover { background: var(--wine); }
+[data-brand="elora"] .hero { padding-top: 0; }
+
+.siteWrap { width: min(1420px, 100% - 10vw); margin-inline: auto; }
+.pageTeaser { padding: clamp(2.75rem, 6vw, 6.5rem) 0; }
+.pageTeaser h2 { margin: 0 0 1.35rem; font-size: clamp(1.7rem, 4vw, 3.3rem); }
+.pageGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.pageGrid:empty { display: none; }
+.pageCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 100%;
+    padding: clamp(1.3rem, 3vw, 2.65rem);
+    background: var(--site-panel);
+    border: 1px solid var(--site-border);
+    border-radius: 12px;
+}
+[data-brand="elora"] .pageCard { border-radius: 0; }
+.pageCard h2, .pageCard h3 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin: 0 0 .7rem; }
+.pageCard p, .pageTeaser > p { line-height: 1.65; max-width: 65ch; margin: 0 0 1rem; }
+.pageCard p:last-child { margin: 0; }
+.pageCard > a { margin-top: auto; }
+.pageAction { display: inline-block; width: fit-content; }
+.pageTeaser > .pageAction { margin-top: 1.4rem; }
+.pageSecondary { border: 1px solid var(--site-border); border-radius: 8px; padding: .5rem .8rem; font-weight: 700; }
+.pageSecondary:hover { border-color: currentColor; }
+.pageIntro { background: var(--site-panel); border-bottom: 1px solid var(--site-border); padding: clamp(3rem, 9vw, 7rem) 0; }
+.pageIntro h1, .sitePage[data-page="services"] h1, .sitePage[data-page="rituals"] h1,
+.sitePage[data-page="artisans"] h1, .sitePage[data-page="jobs"] h1, .sitePage[data-page="principles"] h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 5.9rem);
+    letter-spacing: -.05em;
+    line-height: .98;
+}
+.pageIntro p { font-size: 1.12rem; max-width: 52ch; line-height: 1.55; }
+[data-brand="elora"] .pageIntro h1, [data-brand="elora"] .siteWrap h1,
+[data-brand="elora"] [data-page="rituals"] h1, [data-brand="elora"] .masters h1, [data-brand="elora"] #rituals h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+}
+[data-brand="cleanflow"] .order h1 { font: 800 clamp(2.4rem, 5vw, 4.5rem)/1 Manrope, sans-serif; letter-spacing: -.06em; margin: 0 0 1.5rem; }
+.sitePage[data-page="services"] .section, .sitePage[data-page="rituals"] .section,
+.sitePage[data-page="artisans"] .masters, .sitePage[data-page="jobs"] .section { padding-top: clamp(3rem, 7vw, 6rem); }
+#rituals .pageLead { max-width: 52ch; }
+.pageAuth { display: grid; place-items: center; padding-block: clamp(2rem, 6vw, 5.5rem); }
+.pageAuth form, .jobPage form { max-width: 100%; background: var(--site-panel); border: 1px solid var(--site-border); box-shadow: 0 16px 44px #1724320e; }
+.pageAuth .bookForm { width: min(760px,100%); }
+.pageAuth .bookForm.small { width: min(430px,100%); }
+.pageAuth h1 { margin: 0 0 1rem; line-height: 1; font-size: clamp(2.25rem,5vw,3.75rem); }
+.pageAuth form p[role="status"]:empty { display: none; }
+.jobPage { padding-block: 3rem 6rem; max-width: 960px; }
+#jobDetails { margin-block: 1.6rem; }
+#jobDetails h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1; margin: .3em 0; }
+#jobDetails p { max-width: 65ch; line-height: 1.65; }
+#applicationSection .dialog { width: 100%; max-width: 760px; }
+#jobList .job > a { justify-self: start; font-weight: 700; background: #ede7ff; color: #362699; padding: .65rem .88rem; border-radius: 8px; }
+#jobList .job > a:hover { background: #5447df; color: #fff; }
+.workspaceLoading { padding-block: 3rem; }
+.sitePage .crm aside a[data-view], .sitePage .dashboard aside a[data-view] {
+    display: block;
+    color: #eee;
+    min-height: 44px;
+    padding: .7rem .65rem;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.sitePage aside a[data-view]:is(:hover,:focus-visible,[aria-current="page"]) { background: #ffffff20; }
+.sitePage aside a[data-view].hidden { display: none; }
+.sitePage .siteFooter { align-items: center; }
+
+@media (max-width: 900px) {
+    .sitePage .crm aside a[data-view] { text-align: center; }
+    .sitePage .crm aside a[data-view] span { display: none; }
+}
+@media (max-width: 740px) {
+    .sitePage > .siteHeader { grid-template-columns: 1fr auto; row-gap: .2rem; padding: .55rem 5vw .2rem; }
+    .siteHeader nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; width: 100%; justify-content: flex-start; gap: 0 .85rem; }
+    .siteHeader nav a { font-size: .86rem; min-height: 38px; }
+    .siteHeader .siteTools { grid-row: 1; grid-column: 2; }
+    .siteWrap { width: min(1420px, 100% - 8vw); }
+    .sitePage .siteFooter { align-items: flex-start; }
+}
+@media (max-width: 560px) {
+    .sitePage .crm aside a[data-view], .sitePage .dashboard aside a[data-view] {
+        flex: 1;
+        text-align: center;
+        padding-inline: .25rem;
+    }
+}
+.demoBanner {
+    margin: 0;
+    padding: .55rem 5vw;
+    background: var(--mint);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    font-size: .88rem;
+    font-weight: 700;
+    text-align: center;
+}
+.demoDetails {
+    border: 1px solid #ffffff35;
+    border-radius: 1rem;
+    padding: 1rem;
+    background: #ffffff0c;
+    overflow-wrap: anywhere;
+}
+.demoDetails p { margin: .45rem 0 .7rem; }
+.order #demoCrmLink { color: var(--lime); }
+.demoCrmNotice {
+    margin: 0 0 1.15rem;
+    border-inline-start: 3px solid #59832e;
+    padding: .5rem .8rem;
+    background: var(--mint);
+    color: var(--ink);
+    font-size: .9rem;
+}
+[data-mode="local"] .demoCrmNotice { display: none; }
+.sitePage .crm .workspace { min-width: 0; min-height: 0; }
+.sitePage [hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+    .sitePage .crm .workspace {
+        height: 100%;
+        overscroll-behavior: contain;
+        padding-bottom: calc(90px + env(safe-area-inset-bottom));
+    }
+    .sitePage .crm aside {
+        height: calc(70px + env(safe-area-inset-bottom));
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    }
+    .sitePage .crm aside a[data-view] span, .sitePage .crm aside button span {
+        display: block;
+        font-size: .72rem;
+    }
+}

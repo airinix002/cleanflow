@@ -1,0 +1,43 @@
+<section class="visitIntro reviewsIntro"><div class="siteWrap cleanSplit">
+  <div class="visitIntroCopy">
+    <p class="reviewSample" data-en="Portfolio demo">Демо для портфоліо</p>
+    <h1 data-en="Cleaning reviews">Відгуки про прибирання</h1>
+    <p data-en="Read example feedback about the arrival, work and final result for different cleaning services. The names, stories and ratings are fictional.">Перегляньте приклади відгуків про приїзд команди, процес і результат різних послуг. Імена, історії та оцінки вигадані.</p>
+    <a href="#reviewList" class="lime pageAction" data-en="Browse reviews">Переглянути відгуки</a>
+  </div>
+  <aside class="reviewOverview" aria-labelledby="reviewOverviewTitle">
+    <h2 id="reviewOverviewTitle" data-en="Ratings in this selection">Оцінки в цій добірці</h2>
+    <div class="reviewAverage">
+      <strong data-en="$average_en">$average_uk</strong>
+      <span><span data-en="out of 5">із 5</span><span data-en="$count example reviews">$count демо-відгуків</span></span>
+    </div>
+    <ul class="ratingDistribution">$distribution</ul>
+  </aside>
+</div></section>
+
+<section id="reviewList" class="siteWrap pageTeaser">
+  <div class="storySectionHead"><div>
+    <h2 data-en="Feedback by service">Відгуки за послугами</h2>
+    <p data-en="Filter by the service that interests you or compare the highest and lowest ratings.">Оберіть потрібну послугу або порівняйте відгуки з вищою та нижчою оцінкою.</p>
+  </div></div>
+  <form class="reviewFilters" action="/reviews#reviewList" method="get">
+    <label><span data-en="Service">Послуга</span><select name="service">$service_options</select></label>
+    <label><span data-en="Rating">Оцінка</span><select name="rating">$rating_options</select></label>
+    <label><span data-en="Sort by">Порядок</span><select name="sort">$sort_options</select></label>
+    <div class="reviewFilterActions">
+      <button class="dark" type="submit" data-en="Apply">Застосувати</button>
+      <a class="reviewReset" href="/reviews#reviewList" data-en="Reset">Скинути</a>
+    </div>
+  </form>
+  <p class="reviewResults" role="status" data-en="Examples shown: $count">Знайдено прикладів: $count</p>
+  <div class="reviewGrid">$cards</div>
+</section>
+
+<section class="storyBand"><div class="siteWrap storyColumns">
+  <div>
+    <h2 data-en="Know what to expect">Дізнайтеся, як проходить візит</h2>
+    <p data-en="See how the team arrives, which areas are cleaned first and what to check before the visit ends.">Перегляньте, як приїжджає команда, які зони прибирають першими та що перевірити наприкінці.</p>
+  </div>
+  <div class="storyActions"><a href="/how-it-works" class="pageSecondary pageAction" data-en="See the cleaning process">Подивитися процес</a>
+  <a href="/order" class="lime pageAction" data-en="Get an estimate">Розрахувати вартість</a></div>
+</div></section>

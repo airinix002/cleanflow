@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cleanflow
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLEANFLOW_MODE
+        value: demo
+      - key: CLEANFLOW_HTTPS
+        value: "1"
+      - key: DEMO_DATABASE_PATH
+        value: /data/demo/cleanflow-demo.sqlite3
+      - key: PORT
+        value: "10000"
