@@ -62,6 +62,7 @@ function translate() {
         node.innerHTML = i18n[lang][key] || glassCopy[lang][key] || node.innerHTML;
     });
     $$('.crm aside [data-view]').forEach(link => link.setAttribute('aria-label', i18n[lang][link.dataset.view]));
+    $('.crmHome')?.setAttribute('aria-label', tr('На сайт CleanFlow', 'Return to CleanFlow website'));
     $('#logout')?.setAttribute('aria-label', i18n[lang].logout);
     if (demo && $('#orderForm')) $('[data-i="orderSub"]').textContent = tr(
         'Змініть параметри та перегляньте демозаявку з вигаданими контактами.',
