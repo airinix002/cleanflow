@@ -27,7 +27,12 @@ jobs:
       - run: docker build -t cleanflow-ci .
       - name: Check container demo health
         run: |
-          docker run --rm -d --name cleanflow-ci -p 127.0.0.1:8000:8000 cleanflow-ci
-          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health
+          docker run -d --name cleanflow-ci -p 127.0.0.1:8000:8000 cleanflow-ci
+          if ! response=$(curl --fail --silent --show-error --retry 15 --retry-all-errors \
+            --retry-delay 1 --max-time 5 --retry-max-time 30 http://127.0.0.1:8000/api/health); then
+            docker logs cleanflow-ci
+            exit 1
+          fi
+          python -c 'import json, sys; health = json.load(sys.stdin); assert health["status"] == "ok" and health["mode"] == "demo"' <<< "$response"
       - if: always()
         run: docker rm -f cleanflow-ci || true
